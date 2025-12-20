@@ -1,6 +1,6 @@
-import Department from "../models/Department.js";
+const Department = require("../models/Department");
 
-export const createDepartment = async (req, res) => {
+exports.createDepartment = async (req, res) => {
   try {
     const department = await Department.create(req.body);
     res.status(201).json(department);
@@ -9,7 +9,7 @@ export const createDepartment = async (req, res) => {
   }
 };
 
-export const getDepartments = async (req, res) => {
+exports.getDepartments = async (req, res) => {
   try {
     const departments = await Department.find();
     res.json(departments);

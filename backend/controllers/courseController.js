@@ -1,8 +1,8 @@
-import Course from "../models/Course.js";
-import User from "../models/User.js";
+const Course = require("../models/Course");
+const User = require("../models/User");
 
 
-export const createCourse = async (req, res) => {
+exports.createCourse = async (req, res) => {
   try {
     const course = await Course.create(req.body);
     res.status(201).json(course);
@@ -11,7 +11,7 @@ export const createCourse = async (req, res) => {
   }
 };
 
-export const getCourses = async (req, res) => {
+exports.getCourses = async (req, res) => {
   try {
     const courses = await Course.find().populate("faculty", "name email");
     res.json(courses);
@@ -20,7 +20,7 @@ export const getCourses = async (req, res) => {
   }
 };
 
-export const getCourseById = async (req, res) => {
+exports.getCourseById = async (req, res) => {
   try {
     const course = await Course.findById(req.params.id).populate("faculty");
     if (!course) return res.status(404).json({ message: "Course not found" });
@@ -31,7 +31,7 @@ export const getCourseById = async (req, res) => {
 };
 
 
-export const assignFacultyToCourse = async (req, res) => {
+exports.assignFacultyToCourse = async (req, res) => {
   const { courseId, facultyIds } = req.body;
 
   await Course.findByIdAndUpdate(courseId, {

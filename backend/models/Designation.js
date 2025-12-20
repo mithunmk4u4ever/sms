@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
 
 const designationSchema = new mongoose.Schema(
   {
@@ -15,4 +15,4 @@ const designationSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-export default mongoose.model("Designation", designationSchema);
+module.exports=mongoose.model("Designation", designationSchema);

@@ -1,12 +1,12 @@
-import express from "express";
-import {
+const express=require("express");
+const {
   createDepartment,
   getDepartments
-} from "../controllers/departmentController.js";
+} = require("../controllers/departmentController.js");
 
 const router = express.Router();
 
 router.post("/", createDepartment);
 router.get("/", getDepartments);
 
-export default router;
+module.exports= router;

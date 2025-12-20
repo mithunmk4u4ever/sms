@@ -1,9 +1,11 @@
-import express from "express";
-import {
+const express = require("express");
+const {
   createCourse,
   getCourses,
   getCourseById
-} from "../controllers/courseController.js";
+} = require("../controllers/courseController.js");
+const checkPermission = require("../middlewares/checkPermission.js");
+const { assignFacultyToCourse } = require("../controllers/courseController.js");
 
 const router = express.Router();
 
@@ -16,4 +18,4 @@ router.post(
   assignFacultyToCourse
 );
 
-export default router;
+module.exports= router;

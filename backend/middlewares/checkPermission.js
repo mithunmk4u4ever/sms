@@ -7,4 +7,4 @@ const checkPermission = (permission) => {
   };
 };
 
-export default checkPermission;
+module.exports= checkPermission;

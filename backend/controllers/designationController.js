@@ -1,6 +1,6 @@
-import Designation from "../models/Designation.js";
+const Designation=require("../models/Designation")
 
-export const createDesignation = async (req, res) => {
+exports.createDesignation = async (req, res) => {
   try {
     const designation = await Designation.create(req.body);
     res.status(201).json(designation);
@@ -9,7 +9,7 @@ export const createDesignation = async (req, res) => {
   }
 };
 
-export const getDesignations = async (req, res) => {
+exports.getDesignations = async (req, res) => {
   try {
     const designations = await Designation
       .find()
